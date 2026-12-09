@@ -1,0 +1,6 @@
+company,title,old_label,old_hard,new_label,new_hard,reason
+Verkada,Technical Support Engineer - University Graduate 2026,1,,0,,misread: posting says 'We do sponsor'
+Lawrence Livermore National Laboratory (LLNL),Center for Global Security Research (CGSR) Undergraduate Research Associate - Summer 2027,1,,0,y,same template as other LLNL rows; nationality-specific NDAA rule -> 0h (consistent with Tenstorrent)
+Lawrence Livermore National Laboratory (LLNL),Seaborg Institute Nuclear Science and Security Undergraduate Intern - Summer 2027,1,,0,y,same template as other LLNL rows; nationality-specific NDAA rule -> 0h (consistent with Tenstorrent)
+Lawrence Livermore National Laboratory (LLNL),"Atmospheric, Earth, & Energy Graduate Intern - Summer 2027",1,,0,y,same template as other LLNL rows; nationality-specific NDAA rule -> 0h (consistent with Tenstorrent)
+Commonwealth Fusion Systems,Intern - Structural Engineer - Summer 2027,1,y,0,y,same template as other CFS intern rows (0h)
