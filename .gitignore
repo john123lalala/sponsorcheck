@@ -4,3 +4,5 @@ data/test_pool.before_corrections.csv
 __pycache__/
 .DS_Store
 .ipynb_checkpoints/
+*.mp4
+~$*

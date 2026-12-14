@@ -18,6 +18,7 @@ fine-tuned DistilBERT, evaluated on a test set of 201 postings from 42 companies
 | DistilBERT, tuned on validation | **0.990** | 0.935 | 0.773 | 0.847 |
 
 DistilBERT is best on validation but worst on new companies; see the report for the error analysis.
+Video (4 min): https://youtu.be/nndkG4lMR74 · Report: `report/SponsorCheck_Final_Report.pdf`.
 Full tables: `results/report_tables.md`; figures: `figures/`.
 
 ## Pipeline
@@ -61,9 +62,9 @@ boilerplate, or no statement at all.
 | File | Rows | Content |
 |---|---|---|
 | `data/train_pool.csv` | 1,386 postings, 680 companies | `company, title, locations, url, ats, snippet, label, label_source, text`. 797 postings without any work-authorization sentence were labeled 0 automatically (`no_mention_auto0`); 589 postings (358 distinct statements) were labeled with LLM assistance under the definition above (`ai_label`). 300 are labeled 1. |
-| `data/test_pool.csv` | 208 candidates from 42 companies; 201 labeled | `company, board, ats, title, location, url, label, hard_case, label2, notes, text`. All labels assigned by hand from the full text; `hard_case = y` marks indirect or look-alike wording (42); `label2` holds the second annotator's labels. 75 labeled 1. |
+| `data/test_pool.csv` | 208 candidates from 42 companies; 201 labeled | `company, board, ats, title, location, url, label, hard_case, label2, notes, text`. All labels assigned by hand from the full text; `hard_case = y` marks indirect or look-alike wording (42); `label2` was reserved for a second annotator (not completed). 75 labeled 1. |
 | `data/label_corrections.csv` | 5 | Test labels changed during the consistency review, with the reason. |
-| `data/spotcheck_train_labels.csv` | 40 | Random LLM training labels re-checked by hand. |
+| `data/spotcheck_train_labels.csv` | 40 | Random LLM training labels sampled for a hand check (not completed). |
 | `data/prepared_train.csv`, `data/prepared_test.csv` | | Model inputs (job title + work-authorization sentences) and the company-level train/val split. |
 
 **Splits.** Training and validation are split by company (85/15, seed 42). No test company appears in training

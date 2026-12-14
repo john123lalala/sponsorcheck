@@ -199,7 +199,8 @@ fill(6, [
           "were labeled 0 automatically. The other 589 share only 358 distinct statements (companies reuse boilerplate), "
           "and these were labeled with LLM assistance (Claude) following our written guideline, checking the full text for "
           "ambiguous fragments. 300 postings (21.6%) are labeled 1. "
-          "[[TODO after spot-check: The author re-checked 40 randomly chosen LLM labels and agreed with __/40.]] We split by "
+          "These training labels were not re-checked by hand, so they may contain some noise; the test labels, in contrast, "
+          "were all assigned by the author. We split by "
           "company (85/15, so no company appears in both): 1,200 training postings (251 excluded) and 186 validation "
           "postings (49 excluded)."),
     ("p", "**Test data (designed by us; not an ML dataset).** We chose 47 companies to cover six sectors with different "
@@ -211,8 +212,8 @@ fill(6, [
           "set has 75 excluded and 126 not-excluded postings, and no company overlaps with training (checked by company "
           "name and board ID). In a consistency review we corrected 5 labels: one misread posting (\"We do sponsor\" "
           "labeled 1) and four postings whose company template had been labeled differently elsewhere; all corrections "
-          "are logged. [[TODO after second labeler: A second annotator independently labeled 50 test postings; agreement "
-          "__% (Cohen's κ = __).]]"),
+          "are logged. We had planned a second annotator for 50 test postings but could not complete it in time, so "
+          "inter-annotator agreement is not reported."),
 ])
 
 fill(7, [
@@ -276,14 +277,17 @@ fill(9, [
           "DistilBERT is clearly best (F1 0.990 vs. 0.915 and 0.893), but on our hand-built test set of unseen companies "
           "it is the weakest (0.847 vs. 0.933 for the keyword rule and 0.923 for TF-IDF; Table 1, Figure 1). Its "
           "precision is comparable (0.935) but its recall drops to 0.773."),
-    ("p", "**Why: a shortcut learned from a few training labels.** Most test exclusions (64 of 75) come from defense and "
-          "aerospace companies whose ITAR templates are worded differently from training, and DistilBERT's recall on "
-          "\"U.S. person / ITAR\" statements is 0.789 (Table 3). In training, all five postings that mention both \"U.S. "
-          "person\" and an \"export license\" were labeled 0, because they allow a license as an alternative. DistilBERT "
-          "learned \"export license → not excluded\" and gave probability 0.001 to Varda's \"our policy is to only hire U.S. "
-          "persons … without an export license\", which means the opposite. TF-IDF relies more on strong single terms "
-          "(\"us person\", \"citizen\") and was mostly not misled. Fine-grained distinctions in our labeling guideline plus a "
-          "small training set gave the more powerful model room to overfit."),
+    ("p", "**Why: a shortcut in the training labels.** Most test exclusions (64 of 75) come from defense and "
+          "aerospace companies whose export-control templates are worded differently from training. In the training data, "
+          "14 of the 18 postings that mention an \"export license\" are labeled 0: their templates say the company will "
+          "apply for a license if needed, or that it \"may\" decline non-U.S. persons, which our guideline labels 0. (The "
+          "only five that also say \"U.S. person\" are copies of one company's template.) In the test set the same phrase "
+          "is used the other way: Varda's policy is \"to only hire U.S. persons who are permitted to have access to our "
+          "technology without an export license\". All 11 test postings that mention an export license are exclusions, and "
+          "DistilBERT scored every one of them below 0.5, nine below 0.01 (Varda: 0.001). The most likely explanation is "
+          "that it learned the phrase (\"export license → not excluded\") rather than the logic of the sentence; TF-IDF, "
+          "which adds up many strongly positive terms (\"us person\", \"citizen\", \"itar\"), was mostly not misled. We did "
+          "not test this causally, for example by deleting the phrase and re-scoring."),
     ("p", "**Learning helps against look-alikes, not against unseen phrasings.** On the 42 hard cases, the keyword rule "
           "made 5 false positives (equal-opportunity \"citizenship status\" text, export clauses with a license path), while "
           "both learned models made none. But no model recognized \"authorized to work in the U.S. on an ongoing basis\" (0 "
@@ -314,7 +318,7 @@ fill(10, [
 ])
 
 # ---------------------------------------------------------------- links, attribution
-fill(11, [("p", "[[TODO: video link (YouTube unlisted or Google Drive, viewable by anyone with the link)]]")])
+fill(11, [("p", "https://youtu.be/nndkG4lMR74  (YouTube, unlisted; 4 min 9 s)")])
 fill(12, [("p", "https://github.com/john123lalala/sponsorcheck  (collect.py, collect_test.py, label.py, baseline.py, "
                "experiments.py, distilbert_colab_v2.ipynb)")])
 fill(13, [("p", "https://github.com/john123lalala/sponsorcheck/tree/main/data  train_pool.csv (1,386 postings with "
